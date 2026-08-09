@@ -1,0 +1,791 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Special Surprise for Dhananjay Sir Ji</title>
+
+    <style>
+        .sir-photo {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.7);
+            margin: 20px auto;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #16002b, #3b1266, #176b87);
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        .screen {
+            min-height: 100vh;
+            height: auto;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            position: relative;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        .card {
+            width: min(750px, 95%);
+            padding: 40px;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin: 15px 0;
+        }
+
+        .math-question {
+            font-size: 25px;
+            font-weight: bold;
+            margin: 25px 0;
+            color: #ffe082;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        button {
+            border: none;
+            padding: 15px 20px;
+            border-radius: 14px;
+            font-size: 17px;
+            cursor: pointer;
+            background: white;
+            color: #35105c;
+            font-weight: bold;
+            transition: 0.25s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+        }
+
+        .correct {
+            background: #35e878;
+            color: #073b1d;
+        }
+
+        .wrong {
+            background: #ff5268;
+            color: white;
+        }
+
+        .next {
+            margin-top: 25px;
+            background: #ffd166;
+            color: #573c00;
+        }
+
+        .box {
+            width: 180px;
+            height: 140px;
+            background: linear-gradient(#a96832, #6f3d19);
+            margin: 40px auto;
+            position: relative;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            transition: 0.5s;
+        }
+
+        .box::before {
+            content: "";
+            position: absolute;
+            left: 75px;
+            width: 30px;
+            height: 100%;
+            background: #d99a4d;
+        }
+
+        .box::after {
+            content: "OPEN ME 🎁";
+            position: absolute;
+            top: 55px;
+            left: 0;
+            width: 100%;
+            font-weight: bold;
+            color: white;
+        }
+
+        .box:hover {
+            transform: scale(1.08) rotate(-2deg);
+        }
+
+        .quote {
+            font-size: 25px;
+            font-weight: bold;
+            margin: 25px 0;
+            color: #ffe082;
+        }
+
+        .teacher {
+            font-size: 31px;
+            color: #fff;
+            text-shadow: 0 0 15px #ffe082;
+        }
+
+        #message,
+        #finalMessage {
+            min-height: 30px;
+            margin-top: 20px;
+            font-weight: bold;
+            color: #ffd166;
+        }
+
+        /* BALLOONS */
+
+        .balloon {
+            position: fixed;
+            bottom: -150px;
+            width: 55px;
+            height: 70px;
+            border-radius: 50%;
+            animation: fly 6s linear forwards;
+            z-index: 20;
+        }
+
+        .balloon::after {
+            content: "";
+            position: absolute;
+            width: 2px;
+            height: 90px;
+            background: white;
+            top: 68px;
+            left: 27px;
+        }
+
+        @keyframes fly {
+            from {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-120vh) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        /* FLOWERS */
+
+        .flower {
+            position: fixed;
+            top: -80px;
+            font-size: 40px;
+            animation: fall 5s linear forwards;
+            z-index: 25;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(120vh) rotate(360deg);
+            }
+        }
+
+        /* RUNNING NO BUTTON */
+
+        #noBtn {
+            position: relative;
+        }
+
+        .runaway {
+            position: fixed !important;
+            z-index: 9999;
+            transition: left 0.15s ease, top 0.15s ease;
+        }
+
+        @media(max-width:600px) {
+
+            h1 {
+                font-size: 30px;
+            }
+
+            h2 {
+                font-size: 23px;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            .math-question {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <!-- ================= SCREEN 1 ================= -->
+
+    <section id="screen1" class="screen active">
+
+        <div class="card">
+
+            <h1>📐 A Special Mathematical Challenge 📐</h1>
+
+            <p>
+                Dear <b>Dhananjay Sir Ji</b>,
+            </p>
+
+            <p>
+                Before you enter the surprise...
+            </p>
+
+            <p>
+                You must pass one small <b>Mathematics Challenge</b> 😄
+            </p>
+
+            <h2>Question 1</h2>
+
+            <p class="math-question">
+                The derivative of e<sup>sin(x²)</sup> is:
+            </p>
+
+            <div class="options">
+
+                <button onclick="wrongAnswer(this)">
+                    A) e<sup>sin(x²)</sup> cos(x²)
+                </button>
+
+                <button onclick="correctAnswer(this)">
+                    B) 2xe<sup>sin(x²)</sup> cos(x²)
+                </button>
+
+                <button onclick="wrongAnswer(this)">
+                    C) 2xe<sup>cos(x²)</sup> sin(x²)
+                </button>
+
+                <button onclick="wrongAnswer(this)">
+                    D) e<sup>sin(x²)</sup> · 2x
+                </button>
+
+            </div>
+
+            <div id="message"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SCREEN 2 ================= -->
+
+    <section id="screen2" class="screen">
+
+        <div class="card">
+
+            <h1>🎉 ACCESS GRANTED! 🎉</h1>
+
+            <p>
+                Congratulations, <b>Dhananjay Sir Ji!</b>
+            </p>
+
+            <p>
+                Your Mathematical Intelligence has been verified successfully. 🧠
+            </p>
+
+            <p>
+                But there is one more thing...
+            </p>
+
+            <h2>🔐 A Mystery Box 🔐</h2>
+
+            <p>
+                Click the box to reveal your surprise!
+            </p>
+
+            <div class="box" onclick="openBox()"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SCREEN 3 ================= -->
+
+    <section id="screen3" class="screen">
+
+        <div class="card">
+
+            <div style="font-size:70px;">
+                🌸🎈🌸🎈🌸
+            </div>
+            <img src="sir.jpg" class="sir-photo">
+
+            <h1>🎊 SURPRISE, DHANANJAY SIR JI! 🎊</h1>
+
+            <p class="quote">
+                "Mathematics may give us the answers,
+                <br>
+                but a great teacher shows us how to find them."
+            </p>
+
+            <p>
+                You don't just teach us formulas and equations...
+                <br>
+                you teach us how to think logically,
+                solve problems and never give up.
+            </p>
+
+            <button class="next" onclick="nextScreen(4)">
+                Continue the Surprise 💜
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SCREEN 4 ================= -->
+
+    <section id="screen4" class="screen">
+
+        <div class="card">
+
+            <div style="font-size:80px;">
+                🎁
+            </div>
+
+            <h1>🌟 One More Box 🌟</h1>
+
+            <p>
+                There is still something special inside,
+                <b>Dhananjay Sir Ji...</b>
+            </p>
+
+            <div class="box" onclick="teacherWish()"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SCREEN 5 ================= -->
+
+    <section id="screen5" class="screen">
+
+        <div class="card">
+
+            <div style="font-size:80px;">
+                👨‍🏫📐🌸
+            </div>
+
+            <h1 class="teacher">
+                Advance Happy Teacher's Day,
+                <br>
+                Dhananjay Sir Ji! 🎉
+            </h1>
+
+            <p>
+                To the teacher who turns complicated equations
+                into understandable ideas...
+            </p>
+
+            <p class="quote">
+                "Behind every confident student
+                is a teacher who made them believe
+                they could solve the problem."
+            </p>
+
+            <p>
+                Thank you, Sir, for teaching us,
+                guiding us, correcting our mistakes
+                and making Mathematics a little less scary! 😄
+            </p>
+
+            <button class="next" onclick="nextScreen(6)">
+                One Last Question 😄
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SCREEN 6 ================= -->
+
+    <section id="screen6" class="screen">
+
+        <div class="card">
+
+            <h1>🤔 Final Question</h1>
+
+            <p style="font-size:25px;">
+                Dhananjay Sir Ji...
+            </p>
+
+            <h2>
+                Are we good students? 😇
+            </h2>
+
+            <div style="margin-top:35px;">
+
+                <button class="correct" onclick="yesAnswer()">
+                    YES 😇
+                </button>
+
+                <button id="noBtn" onclick="moveNoButton()">
+                    NO 😈
+                </button>
+
+            </div>
+
+            <div id="finalMessage"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FINAL SCREEN ================= -->
+
+    <section id="screen7" class="screen">
+
+        <div class="card">
+
+            <div style="font-size:80px;">
+                🥳🌸🎈📐💜
+            </div>
+
+            <h1>
+                We Knew It! 😎
+            </h1>
+
+            <p class="quote">
+                "A great teacher doesn't simply teach Mathematics;
+                <br>
+                they teach students how to think."
+            </p>
+
+            <p>
+                Thank you, <b>Dhananjay Sir Ji</b>,
+                for being more than just our Mathematics teacher.
+            </p>
+
+            <p>
+                You make Mathematics interesting,
+                challenging and memorable.
+            </p>
+
+            <h2>
+                💜 Happy Teacher's Day in Advance, Sir! 💜
+            </h2>
+
+            <p style="font-size:24px; margin-top:30px;">
+                <strong>— L.F.S Students</strong>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <script>
+
+        /* ================= SCREEN CHANGER ================= */
+
+        function showScreen(number) {
+
+            document.querySelectorAll(".screen").forEach(screen => {
+                screen.classList.remove("active");
+            });
+
+            document.getElementById("screen" + number).classList.add("active");
+        }
+
+
+        function nextScreen(number) {
+            showScreen(number);
+        }
+
+
+        /* ================= WRONG ANSWER ================= */
+
+        function wrongAnswer(button) {
+
+            document.getElementById("message").innerHTML =
+                "❌ DISQUALIFIED! Please try again, Sir! 😄";
+
+            button.classList.add("wrong");
+
+            setTimeout(() => {
+
+                button.classList.remove("wrong");
+
+                document.getElementById("message").innerHTML = "";
+
+            }, 1500);
+        }
+
+
+        /* ================= CORRECT ANSWER ================= */
+
+        function correctAnswer(button) {
+
+            button.classList.add("correct");
+
+            document.getElementById("message").innerHTML =
+                "✅ Correct, Sir! Access Granted... 🎉";
+
+            setTimeout(() => {
+                showScreen(2);
+            }, 1500);
+        }
+
+
+        /* ================= OPEN FIRST BOX ================= */
+
+        function openBox() {
+
+            createBalloons();
+            createFlowers();
+
+            setTimeout(() => {
+                showScreen(3);
+            }, 1000);
+        }
+
+
+        /* ================= BALLOONS ================= */
+
+        function createBalloons() {
+
+            const balloonColors = [
+                "#ff4d6d",
+                "#ffd166",
+                "#4cc9f0",
+                "#80ed99",
+                "#c77dff",
+                "#ff9f1c"
+            ];
+
+            for (let i = 0; i < 25; i++) {
+
+                let balloon = document.createElement("div");
+
+                balloon.className = "balloon";
+
+                balloon.style.left =
+                    Math.random() * 100 + "vw";
+
+                balloon.style.background =
+                    balloonColors[
+                    Math.floor(Math.random() * balloonColors.length)
+                    ];
+
+                balloon.style.animationDelay =
+                    Math.random() * 2 + "s";
+
+                document.body.appendChild(balloon);
+
+                setTimeout(() => {
+                    balloon.remove();
+                }, 8000);
+            }
+        }
+
+
+        /* ================= FLOWERS ================= */
+
+        function createFlowers() {
+
+            const flowers = [
+                "🌸",
+                "🌹",
+                "🌺",
+                "🌻",
+                "💐",
+                "🌷"
+            ];
+
+            for (let i = 0; i < 30; i++) {
+
+                let flower = document.createElement("div");
+
+                flower.className = "flower";
+
+                flower.innerHTML =
+                    flowers[
+                    Math.floor(Math.random() * flowers.length)
+                    ];
+
+                flower.style.left =
+                    Math.random() * 100 + "vw";
+
+                flower.style.animationDelay =
+                    Math.random() * 3 + "s";
+
+                document.body.appendChild(flower);
+
+                setTimeout(() => {
+                    flower.remove();
+                }, 8000);
+            }
+        }
+
+
+        /* ================= SECOND BOX ================= */
+
+        function teacherWish() {
+
+            createBalloons();
+            createFlowers();
+
+            showScreen(5);
+        }
+
+
+        /* ================= YES BUTTON ================= */
+
+        function yesAnswer() {
+
+            showScreen(7);
+
+            createBalloons();
+            createFlowers();
+        }
+
+
+        /* ================= RUNNING NO BUTTON ================= */
+
+        let noAttempts = 0;
+
+        function moveNoButton() {
+
+            const button = document.getElementById("noBtn");
+
+            const messages = [
+                "Nice try, Sir! 😏",
+                "You can't catch me! 😂",
+                "NO button has gone on vacation! 🏃",
+                "Mathematical error detected! 🤖",
+                "Sir, please reconsider! 😂",
+                "404: NO button not found!",
+                "Access Denied 🚫",
+                "Try again, Sir! 😄",
+                "That answer doesn't exist in this equation! 📐"
+            ];
+
+            document.getElementById("finalMessage").innerHTML =
+                messages[noAttempts % messages.length];
+
+            noAttempts++;
+
+            /* Make the button independent from the card */
+
+            button.classList.add("runaway");
+
+            /* Get button dimensions */
+
+            const buttonWidth = button.offsetWidth;
+            const buttonHeight = button.offsetHeight;
+
+            /* Keep button inside the screen */
+
+            const maxX =
+                window.innerWidth - buttonWidth - 20;
+
+            const maxY =
+                window.innerHeight - buttonHeight - 20;
+
+            /* Generate random coordinates */
+
+            const randomX =
+                Math.floor(Math.random() * Math.max(maxX, 20));
+
+            const randomY =
+                Math.floor(Math.random() * Math.max(maxY, 20));
+
+            button.style.left = randomX + "px";
+            button.style.top = randomY + "px";
+        }
+
+
+        /* ================= WINDOW RESIZE ================= */
+
+        window.addEventListener("resize", function () {
+
+            const button = document.getElementById("noBtn");
+
+            if (button.classList.contains("runaway")) {
+
+                const maxX =
+                    window.innerWidth - button.offsetWidth - 20;
+
+                const maxY =
+                    window.innerHeight - button.offsetHeight - 20;
+
+                button.style.left =
+                    Math.min(
+                        parseInt(button.style.left) || 20,
+                        maxX
+                    ) + "px";
+
+                button.style.top =
+                    Math.min(
+                        parseInt(button.style.top) || 20,
+                        maxY
+                    ) + "px";
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+```
